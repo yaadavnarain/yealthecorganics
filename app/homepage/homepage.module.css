@@ -16,6 +16,7 @@
 .button:focus-visible { outline: 2px solid #fffff4; outline-offset: 5px; }
 .offer { max-width: 1060px; margin: auto; padding: 86px 28px; border-top: 1px solid #fffff41c; }
 .heroTag { margin: 14px 0 0; font-family: var(--font-quicksand), sans-serif; font-weight: 500; font-size: 16px; line-height: 1.5; letter-spacing: .02em; color: #f7f7f7; text-align: center; }
+@media (max-width: 767px) { .heroTag { white-space: nowrap; font-size: min(16px, calc(min(100vw - 44px, 380px) / 24.1)); } .heroTag .tagBr { display: none; } }
 @media (min-width: 768px) { .heroGroup { padding-top: 56px; } .heroInner { padding-bottom: 56px; } .buttons.withTag { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: 0; } .buttons.withTag .heroTag { grid-column: 2; height: 0; margin: 0; overflow: visible; transform: translateY(14px); font-size: 17px; } }
 .eyebrow { font-family: var(--font-quicksand), sans-serif; color: #f5c842; font-size: 16px; font-weight: 700; margin-bottom: 22px; }
 .offer h2, .faq h2, .closing h2 { font-family: var(--font-quicksand), sans-serif; font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; line-height: 1.22; letter-spacing: -.025em; text-wrap: balance; }

@@ -11,7 +11,7 @@ function ReservationLink({ membership = false }: { membership?: boolean }) {
 }
 
 function ReservationLinks({ tag = false }: { tag?: boolean }) {
-  return <div className={`${styles.buttons} ${tag ? styles.withTag : ""}`}><ReservationLink /><ReservationLink membership />{tag && <p className={styles.heroTag}>Part-time • Content Creation •<br />Business Incubator</p>}</div>;
+  return <div className={`${styles.buttons} ${tag ? styles.withTag : ""}`}><ReservationLink /><ReservationLink membership />{tag && <p className={styles.heroTag}><span className={styles.tagA}>Part-time • Content Creation •</span>{" "}<br className={styles.tagBr} /><span className={styles.tagB}>Business Incubator</span></p>}</div>;
 }
 
 const FAQ = [

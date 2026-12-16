@@ -12,8 +12,6 @@ import styles from "./membership.module.css";
 // tapping one on a phone) shows that perk instead.
 // Perks ("spotlight"): the perk under the mouse, or the perk last tapped on a
 // phone, lights up, the others step back and a line draws above it.
-// Small screens: the card is not sticky there, so a slim strip carries the
-// counter and the bar instead.
 export function MembershipPerks() {
   const [active, setActive] = useState(0);
   // True after a tap on a touch screen: the spotlight dims the other perks.
@@ -67,13 +65,6 @@ export function MembershipPerks() {
       </div>
 
       <div className={styles.perksColumn}>
-        <div className={styles.guideStrip} aria-hidden="true">
-          <p>
-            <span>{count}</span>
-            <b className={tone}>{MEMBERSHIP_PERKS[active].title}</b>
-          </p>
-          <div className={styles.guideBar}><i style={fill} /></div>
-        </div>
         <ol
           className={`${styles.perks} ${picked ? styles.perksPicked : ""}`}
           // Mouse only: a finger lifting also fires pointerleave, which would
