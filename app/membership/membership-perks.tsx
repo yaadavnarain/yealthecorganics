@@ -7,9 +7,6 @@ import styles from "./membership.module.css";
 
 // The price card and the ten perks, linked.
 //
-// Card ("guided"): a counter, the perk's name and a gold progress bar. It
-// shows PT Work by default and on every scroll; only hovering a perk (or
-// tapping one on a phone) shows that perk instead.
 // Perks ("spotlight"): the perk under the mouse, or the perk last tapped on a
 // phone, lights up, the others step back and a line draws above it.
 export function MembershipPerks() {
@@ -39,9 +36,6 @@ export function MembershipPerks() {
   };
 
   const total = MEMBERSHIP_PERKS.length;
-  const count = `${String(active + 1).padStart(2, "0")} / ${total}`;
-  const tone = GREEN_PERKS.has(MEMBERSHIP_PERKS[active].id) ? styles.mint : styles.gold;
-  const fill = { transform: `scaleX(${(active + 1) / total})` };
 
   return (
     <section className={styles.membership} aria-labelledby="membership-title">
@@ -55,12 +49,7 @@ export function MembershipPerks() {
           </p>
           <div className={styles.panelBottom}>
             <Image src="/images/yealth-logo-og.png" alt="yealth" width={300} height={54} />
-            <p className={styles.guide} aria-hidden="true">
-              <span>{count}</span>
-              <b className={tone}>{MEMBERSHIP_PERKS[active].title}</b>
-            </p>
           </div>
-          <div className={styles.guideBar} aria-hidden="true"><i style={fill} /></div>
         </div>
       </div>
 

@@ -81,10 +81,6 @@
 
 /* ---- guided card + spotlight perks (see membership-perks.tsx) ---- */
 .panelBottom { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-.guide { min-width: 0; text-align: right; font-size: 12px; letter-spacing: .1em; line-height: 1.4; color: #fffff4; font-variant-numeric: tabular-nums; }
-.guide b { display: block; font-family: var(--font-quicksand), sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
-.guideBar { height: 3px; margin-top: 18px; border-radius: 3px; background: #fffff41c; overflow: hidden; }
-.guideBar i { display: block; height: 100%; background: linear-gradient(90deg, #f5c842, #34d399); transform-origin: left center; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
 .perksColumn { min-width: 0; }
 .perk { position: relative; transition: opacity .35s ease; }
 .perk::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: #f5c842; transform: scaleX(0); transform-origin: left center; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
@@ -102,9 +98,6 @@
   .perks:hover .perk { opacity: .42; }
   .perks:hover .perk:hover { opacity: 1; }
 }
-@media (max-width: 600px) {
-  .guide, .pricePanel > .guideBar { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .perk, .perk::before, .perk h3, .guideBar i { transition: none; }
+  .perk, .perk::before, .perk h3 { transition: none; }
 }
