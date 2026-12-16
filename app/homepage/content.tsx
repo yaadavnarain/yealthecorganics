@@ -10,8 +10,8 @@ function ReservationLink({ membership = false }: { membership?: boolean }) {
   </a>;
 }
 
-function ReservationLinks() {
-  return <div className={styles.buttons}><ReservationLink /><ReservationLink membership /></div>;
+function ReservationLinks({ tag = false }: { tag?: boolean }) {
+  return <div className={`${styles.buttons} ${tag ? styles.withTag : ""}`}><ReservationLink /><ReservationLink membership />{tag && <p className={styles.heroTag}>Part-time • Content Creation •<br />Business Incubator</p>}</div>;
 }
 
 const FAQ = [
@@ -28,7 +28,7 @@ export function HomeContent({ section }: { section: "hero" | "offers" | "faq" | 
       <div className={styles.heroInner}>
         <h1 id="home-title">Financial Freedom for the Youth.</h1>
         <p className={styles.subheadline}>Become an agribusiness owner, develop your career and business skills, and make nutritious food part of your routine.</p>
-        <ReservationLinks />
+        <ReservationLinks tag />
       </div>
       <div className={styles.heroAnimation}><BrandEquation trigger="load" /></div>
       </div>
