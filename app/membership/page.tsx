@@ -47,7 +47,6 @@ export default function MembershipPage() {
             <p>Eat well. Support your fitness.</p>
           </div>
           <ReservationCta />
-          <div className={styles.heroRule} aria-hidden="true"><span>01 / 10</span><i /></div>
         </section>
 
         <BrandEquation />

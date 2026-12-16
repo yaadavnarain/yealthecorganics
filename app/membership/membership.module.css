@@ -21,8 +21,6 @@
 .ctaHelper { margin-top: 20px; font-size: 14px; line-height: 1.5; color: #fffff480; }
 .cta { min-height: 56px; width: fit-content; display: inline-flex; align-items: center; justify-content: center; gap: 22px; padding: 17px 25px; border: 1px solid #f5c842; border-radius: 8px; background: #f5c842; color: #1d1c1f; font-family: var(--font-quicksand), sans-serif; font-size: 16px; font-weight: 700; }
 .cta:hover { background: #34d399; border-color: #34d399; }
-.heroRule { display: flex; align-items: center; gap: 22px; margin-top: 70px; color: #fffff4; font-size: 11px; letter-spacing: .12em; }
-.heroRule i { height: 1px; flex: 1; background: #fffff41c; }
 .membership { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.65fr); gap: 68px; max-width: 1280px; margin: auto; padding: 70px 48px 0; }
 .membershipIntro { min-width: 0; }
 .pricePanel { position: sticky; top: 32px; padding: 34px 30px 25px; border: 1px solid #f5c84255; border-radius: 16px; background: linear-gradient(145deg, #f5c8420e, #fffff403 65%); }
@@ -64,7 +62,6 @@
   .intro p { padding-left: 10px; }
   .ctaGroup { margin-top: 29px; }
   .cta { width: 100%; padding: 17px 18px; gap: 16px; font-size: 15px; }
-  .heroRule { margin-top: 45px; }
   .membership { grid-template-columns: 1fr; gap: 38px; padding: 42px 22px 0; }
   .pricePanel { position: static; padding: 28px 25px 20px; }
   .panelMark { margin-bottom: 30px; }
