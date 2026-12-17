@@ -203,11 +203,14 @@ test("live mode uses persistent rate limits without retaining raw IPs and fails 
   let key;
   const options = { mode: "live", signingSecret: "test-secret", allowedHosts: ["membership.yealth.mu"], store: { async allow(value) { key=value; return false; } } };
   const request = () => new Request("https://membership.yealth.mu/api/membership-reservations", { headers: { "x-vercel-forwarded-for": "192.0.2.1" } });
-  assert.equal((await createReservationHandler(options)(request())).status, 429);
+  const post = () => new Request("https://membership.yealth.mu/api/membership-reservations", { method: "POST", headers: { "x-vercel-forwarded-for": "192.0.2.1" } });
+  assert.equal((await createReservationHandler(options)(post())).status, 429);
   assert.match(key, /^[a-f0-9]{64}$/);
   assert.ok(!key.includes("192.0.2.1"));
+  // GET (token) never touches the store and is limited in memory.
+  const g = createReservationHandler(options); let lastGet; for (let i = 0; i < 41; i++) lastGet = (await g(request())).status; assert.equal(lastGet, 429);
   options.store.allow = async () => { throw new Error("private configuration"); };
-  const response = await createReservationHandler(options)(request());
+  const response = await createReservationHandler(options)(post());
   assert.equal(response.status, 503);
   assert.ok(!(await response.text()).includes("private configuration"));
 });

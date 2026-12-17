@@ -53,5 +53,7 @@ test("rejects invalid choice, cross-origin, bot, too-fast and oversized requests
 test("rate limits and storage failure stay truthful; GET exposes only a challenge", async () => {
   const s=setup(), token=await challenge(s); s.failStorage();
   assert.equal((await send(s,{...valid(),website:"",token,requestKey:randomUUID()})).status,503);
-  s.rateLimit(); assert.equal((await s.handler(new Request(url))).status,429);
+  // GET is limited in memory (40 per 15 minutes per client), never in the database; POST keeps the database limit.
+  s.rateLimit(); let last; for (let i=0;i<41;i++) last=(await s.handler(new Request(url))).status; assert.equal(last,429);
+  assert.equal((await send(s,{...valid(),website:"",token,requestKey:randomUUID()})).status,429);
 });
